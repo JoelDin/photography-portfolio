@@ -260,6 +260,30 @@ $(document).ready(function() {
         $("#gallery-modal").dialog("open");
     });
 
+    // Contact form: the site is static (GitHub Pages), so there is no server to receive it.
+    // Instead of silently reloading the page, show the GET request the form would send.
+    $("#contact-form").on("submit", function(e) {
+        e.preventDefault();
+        var query = $(this).serialize();
+        var preview = $("<div>").attr("title", "Thanks for your message!");
+        $("<p>").text("This portfolio is a static site, so the form has no backend. " +
+            "It would send this HTTP GET request:").appendTo(preview);
+        $("<code>").css({ "word-break": "break-all", "display": "block" })
+            .text("GET ?" + query).appendTo(preview);
+        $("<p>").css("margin-top", "1em")
+            .text("Please contact me by email or on social media instead.").appendTo(preview);
+        preview.dialog({
+            modal: true,
+            width: Math.min($(window).width() * 0.95, 500),
+            buttons: {
+                "Close": function() {
+                    $(this).dialog("close");
+                    $(this).remove();
+                }
+            }
+        });
+    });
+
     // Make gallery images clickable to view them large
     $(document).on("click", ".gallery-item img", function() {
         var imgSrc = $(this).attr("src");
